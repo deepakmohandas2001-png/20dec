@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e293b">
+  <title>BusinessOS — Business Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">B</span><span class="brand-name">BusinessOS</span><button class="icon-btn collapse-btn" id="collapseSidebar" aria-label="Collapse sidebar">⇤</button></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav id="mainNav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span><span>Overview</span></button>
+        <button class="nav-item" data-page="sales"><span class="nav-icon">↗</span><span>Sales</span></button>
+        <button class="nav-item" data-page="finance"><span class="nav-icon">₹</span><span>Finance</span></button>
+        <button class="nav-item" data-page="marketing"><span class="nav-icon">◎</span><span>Marketing</span></button>
+        <button class="nav-item" data-page="operations"><span class="nav-icon">⚙</span><span>Operations</span></button>
+        <button class="nav-item" data-page="manpower"><span class="nav-icon">♙</span><span>Manpower</span></button>
+        <button class="nav-item" data-page="tasks"><span class="nav-icon">✓</span><span>Tasks</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        <div class="profile"><div class="avatar">BO</div><div class="profile-copy"><strong>Business Owner</strong><small>Demo workspace</small></div></div>
+      </div>
+    </aside>
+    <div class="mobile-scrim" id="mobileScrim"></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions"><label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search anything..." aria-label="Search dashboard"></label><button class="icon-btn" id="topAdd" title="Add entry">＋</button><div class="avatar top-avatar">BO</div></div>
+      </header>
+      <div class="content-wrap">
+        <div class="demo-banner"><span class="demo-dot"></span><span><strong>Demo workspace</strong> — sample data is shown. Add your own records or reset the demo in Settings.</span><button id="resetDemo" class="text-button">Reset demo</button></div>
+        <section class="page-section active" id="page-overview">
+          <div class="page-heading"><div><p class="eyebrow" id="todayDate"></p><h1>Welcome to BusinessOS</h1><p class="muted">Here's what's happening with your business.</p></div><div class="heading-actions"><select id="dateRange" aria-label="Date range"><option value="today">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="all">All time</option></select><button class="btn btn-primary" id="overviewAdd">＋ Add Entry</button></div></div>
+          <div class="kpi-grid" id="overviewKpis"></div>
+          <div class="charts-grid">
+            <article class="panel chart-panel wide"><div class="panel-heading"><div><h2>Revenue vs. Expenses</h2><p class="muted">Financial trend over time</p></div><span class="panel-menu">•••</span></div><div class="chart-wrap"><canvas id="revenueExpenseChart"></canvas></div></article>
+            <article class="panel chart-panel"><div class="panel-heading"><div><h2>Sales Performance</h2><p class="muted">Orders by day</p></div></div><div class="chart-wrap"><canvas id="salesChart"></canvas></div></article>
+            <article class="panel chart-panel"><div class="panel-heading"><div><h2>Revenue by Category</h2><p class="muted">Where revenue comes from</p></div></div><div class="chart-wrap doughnut-wrap"><canvas id="categoryChart"></canvas></div></article>
+            <article class="panel chart-panel wide"><div class="panel-heading"><div><h2>Lead Conversion Funnel</h2><p class="muted">Lead journey at a glance</p></div></div><div id="funnelChart" class="funnel"></div></article>
+          </div>
+          <div class="bottom-grid"><article class="panel"><div class="panel-heading"><div><h2>Recent Sales</h2><p class="muted">Latest orders in your workspace</p></div><button class="link-button" data-go="sales">View all →</button></div><div id="recentSales"></div></article><article class="panel"><div class="panel-heading"><div><h2>Priority Tasks</h2><p class="muted">What needs your attention</p></div><button class="link-button" data-go="tasks">View all →</button></div><div id="priorityTasks"></div></article></div>
+        </section>
+        <section class="page-section" id="page-sales"><div class="page-heading"><div><h1>Sales</h1><p class="muted">Track orders, sales activity, and average order value.</p></div><button class="btn btn-primary" data-add-type="sale">＋ Add Sale</button></div><div class="mini-kpis" id="salesKpis"></div><article class="panel"><div class="table-toolbar"><div><h2>Sales records</h2><p class="muted">Your orders and their current status.</p></div><div class="filters"><input id="salesSearch" placeholder="Search sales..." type="search"><select id="salesStatus"><option value="">All statuses</option><option>Paid</option><option>Pending</option><option>Refunded</option></select></div></div><div id="salesTable"></div></article></section>
+        <section class="page-section" id="page-finance"><div class="page-heading"><div><h1>Finance</h1><p class="muted">Understand income, expenses, and profitability.</p></div><div class="heading-actions"><button class="btn btn-secondary" data-add-type="income">＋ Add Income</button><button class="btn btn-primary" data-add-type="expense">＋ Add Expense</button></div></div><div class="mini-kpis" id="financeKpis"></div><div class="finance-grid"><article class="panel"><div class="panel-heading"><div><h2>Monthly cash flow</h2><p class="muted">Income compared with expenses</p></div></div><div class="chart-wrap"><canvas id="cashflowChart"></canvas></div></article><article class="panel"><div class="panel-heading"><div><h2>Profit snapshot</h2><p class="muted">Based on recorded transactions</p></div></div><div id="profitSnapshot"></div></article></div><article class="panel"><div class="table-toolbar"><div><h2>Transactions</h2><p class="muted">Sales are not duplicated as separate income.</p></div><select id="financeType"><option value="">All transactions</option><option value="income">Income</option><option value="expense">Expense</option></select></div><div id="financeTable"></div></article></section>
+        <section class="page-section" id="page-marketing"><div class="page-heading"><div><h1>Marketing</h1><p class="muted">Manage prospects and understand your lead sources.</p></div><button class="btn btn-primary" data-add-type="lead">＋ Add Lead</button></div><div class="mini-kpis" id="marketingKpis"></div><div class="marketing-grid"><article class="panel"><div class="panel-heading"><div><h2>Channel performance</h2><p class="muted">Leads by source</p></div></div><div id="channelPerformance" class="channel-list"></div></article><article class="panel"><div class="panel-heading"><div><h2>Lead conversion</h2><p class="muted">Status distribution</p></div></div><div id="leadStatusSummary"></div></article></div><article class="panel"><div class="table-toolbar"><div><h2>Leads</h2><p class="muted">Edit, update, or remove prospects.</p></div><div class="filters"><input id="leadSearch" type="search" placeholder="Search leads..."><select id="leadStatus"><option value="">All statuses</option><option>New</option><option>Qualified</option><option>Contacted</option><option>Converted</option><option>Lost</option></select></div></div><div id="leadsTable"></div></article></section>
+        <section class="page-section" id="page-operations"><div class="page-heading"><div><h1>Operations</h1><p class="muted">Keep work moving and spot delays early.</p></div><button class="btn btn-primary" data-add-type="operation">＋ Add Work Item</button></div><div class="mini-kpis" id="operationsKpis"></div><article class="panel"><div class="table-toolbar"><div><h2>Operations tracker</h2><p class="muted">Work items, owners, and deadlines.</p></div><select id="operationsStatus"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option><option>Delayed</option></select></div><div id="operationsTable"></div></article></section>
+        <section class="page-section" id="page-manpower"><div class="page-heading"><div><h1>Manpower</h1><p class="muted">A quick view of your team and today's attendance.</p></div><button class="btn btn-primary" data-add-type="employee">＋ Add Employee</button></div><div class="mini-kpis" id="manpowerKpis"></div><article class="panel"><div class="table-toolbar"><div><h2>Team directory</h2><p class="muted">Update employee details and attendance.</p></div><input id="employeeSearch" type="search" placeholder="Search employees..."></div><div id="employeesTable"></div></article></section>
+        <section class="page-section" id="page-tasks"><div class="page-heading"><div><h1>Tasks</h1><p class="muted">Make priorities clear and keep work accountable.</p></div><button class="btn btn-primary" data-add-type="task">＋ Add Task</button></div><div class="mini-kpis" id="tasksKpis"></div><article class="panel"><div class="table-toolbar"><div><h2>Task board</h2><p class="muted">Complete, edit, or remove tasks as work progresses.</p></div><div class="filters"><input id="taskSearch" type="search" placeholder="Search tasks..."><select id="taskStatus"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option></select></div></div><div id="tasksTable"></div></article></section>
+        <section class="page-section" id="page-settings"><div class="page-heading"><div><h1>Settings</h1><p class="muted">Personalize your BusinessOS demo workspace.</p></div></div><div class="settings-grid"><article class="panel settings-panel"><div class="panel-heading"><div><h2>Preferences</h2><p class="muted">Choose how values are displayed.</p></div></div><form id="settingsForm" class="form-grid"><label>Business name<input id="businessName" value="My Business" required></label><label>Currency<select id="currency"><option value="INR">INR — ₹ Indian Rupee</option><option value="USD">USD — $ US Dollar</option><option value="EUR">EUR — € Euro</option><option value="GBP">GBP — £ British Pound</option></select></label><button class="btn btn-primary" type="submit">Save settings</button></form></article><article class="panel settings-panel"><div class="panel-heading"><div><h2>Demo data</h2><p class="muted">Your records are saved in this browser using LocalStorage.</p></div></div><p class="settings-note">This prototype is designed for local use. Data stays in this browser and is not synced to other devices.</p><button class="btn btn-danger-outline" id="settingsReset">Reset all data to demo</button></article></div></section>
+        <footer class="footer">BusinessOS <span>•</span> Simple business clarity, every day.</footer>
+      </div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-heading"><div><p class="eyebrow">WORKSPACE ENTRY</p><h2 id="modalTitle">Add entry</h2></div><button class="icon-btn" id="closeModal" aria-label="Close dialog">✕</button></div><form id="entryForm"><div class="form-grid"><label>Entry type<select id="entryType"><option value="sale">Sale</option><option value="income">Income</option><option value="expense">Expense</option><option value="lead">Lead</option><option value="task">Task</option><option value="operation">Work item</option><option value="employee">Employee</option></select></label><div id="dynamicFields" class="dynamic-fields"></div></div><div id="formMessage" class="form-message" role="status"></div><div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save entry</button></div></form></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
